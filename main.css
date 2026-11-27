@@ -1,0 +1,143 @@
+/* ---------- Basic reset ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --red: #9b1c1c;
+    --red-dark: #7a1414;
+    --gold: #ffffff;
+    --text: #222;
+    --muted: #666;
+    --line: #e5e5e5;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background: #fff;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Keeps content centered with space on the sides */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* ---------- 1. Top bar ---------- */
+.top-bar {
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.top-bar__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 36px;
+}
+
+.top-bar__actions {
+    display: flex;
+    gap: 20px;
+}
+
+.top-bar__actions a:hover {
+    color: var(--red);
+}
+
+/* ---------- 2. Logo ---------- */
+.brand {
+    text-align: center;
+    padding: 22px 0;
+}
+
+.brand__logo {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 40px;
+    font-weight: bold;
+    color: var(--red);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* ---------- 3. Navigation ---------- */
+.main-nav {
+    background: var(--red);
+    border-bottom: 3px solid var(--gold);
+    position: sticky;      /* stays at the top when you scroll */
+    top: 0;
+    z-index: 100;
+}
+
+.main-nav__list {
+    display: flex;
+    justify-content: center;
+}
+
+.main-nav__link {
+    display: block;
+    padding: 15px 26px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: background 0.2s;
+}
+
+.main-nav__link:hover,
+.main-nav__link.active {
+    background: var(--red-dark);
+}
+
+/* Hamburger button: hidden on desktop */
+.menu-toggle {
+    display: none;
+    width: 100%;
+    padding: 14px 0;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* ---------- Mobile (screens under 768px) ---------- */
+@media (max-width: 768px) {
+    .brand__logo {
+        font-size: 26px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .main-nav__list {
+        display: none;            /* hidden until the button is clicked */
+        flex-direction: column;
+    }
+
+    .main-nav__list.open {
+        display: flex;
+    }
+
+    .main-nav__link {
+        padding: 14px 4px;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+}

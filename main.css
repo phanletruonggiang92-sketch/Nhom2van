@@ -12,12 +12,14 @@
     --text: #222;
     --muted: #666;
     --line: #e5e5e5;
+    --bg-soft: #f6f3ef;
 }
 
 body {
     font-family: "Segoe UI", Arial, sans-serif;
     color: var(--text);
     background: #fff;
+    line-height: 1.5;
 }
 
 a {
@@ -25,7 +27,7 @@ a {
     color: inherit;
 }
 
-ul {
+ul, ol {
     list-style: none;
 }
 
@@ -117,6 +119,292 @@ ul {
     cursor: pointer;
 }
 
+/* ---------- Main content (introduction text) ---------- */
+.main-content {
+    padding: 40px 0 50px;
+    line-height: 1.8;
+}
+
+.main-content .container {
+    max-width: 900px;
+}
+
+.main-content__title {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--red);
+    font-size: 30px;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--red);
+    padding-bottom: 10px;
+    margin-bottom: 22px;
+}
+
+.main-content p {
+    font-size: 17px;
+    text-align: justify;
+    margin-bottom: 16px;
+}
+
+/* ---------- Section titles (news-portal style) ---------- */
+.section-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    text-transform: uppercase;
+    color: var(--red);
+    border-bottom: 2px solid var(--red);
+    margin-bottom: 18px;
+}
+
+.section-title span {
+    display: inline-block;
+    padding-bottom: 8px;
+}
+
+.section-title a:hover {
+    color: var(--red-dark);
+}
+
+/* ---------- Placeholder thumbnails ---------- */
+/* Gradients stand in for photos. Replace with <img> or background-image later. */
+.thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: linear-gradient(135deg, #c9a66b, #8a3b2a);
+    border-radius: 2px;
+    margin-bottom: 10px;
+    transition: opacity 0.2s;
+}
+
+.thumb:hover {
+    opacity: 0.9;
+}
+
+.thumb--tall {
+    aspect-ratio: 16 / 9;
+}
+
+.thumb--1  { background: linear-gradient(135deg, #d9b26f, #8f2d2d); }
+.thumb--2  { background: linear-gradient(135deg, #7da3a1, #2f5d62); }
+.thumb--3  { background: linear-gradient(135deg, #e0b0a0, #a0524a); }
+.thumb--4  { background: linear-gradient(135deg, #b6b08a, #5f6b3c); }
+.thumb--5  { background: linear-gradient(135deg, #c98f5a, #6e3a1f); }
+.thumb--6  { background: linear-gradient(135deg, #d4b98a, #8b6a3a); }
+.thumb--7  { background: linear-gradient(135deg, #a3a3a3, #4a4a4a); }
+.thumb--8  { background: linear-gradient(135deg, #e3a36b, #b5502a); }
+.thumb--9  { background: linear-gradient(135deg, #9fb4c9, #3c5a7a); }
+.thumb--10 { background: linear-gradient(135deg, #c4a0c9, #6b3c7a); }
+
+/* ---------- Tags and card titles ---------- */
+.tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 4px;
+}
+
+.card h3,
+.featured__main h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.35;
+}
+
+.card h3 a:hover,
+.featured__main h3 a:hover,
+.link-list a:hover,
+.popular a:hover,
+.topics a:hover {
+    color: var(--red);
+}
+
+/* ---------- Featured section (the main introduction) ---------- */
+.featured {
+    padding-top: 28px;
+}
+
+.featured__grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 28px;
+}
+
+.featured__main h3 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.featured__main p {
+    color: var(--muted);
+}
+
+.featured__side {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.card--row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+}
+
+.card--row:last-child {
+    border-bottom: none;
+}
+
+.card--row .thumb {
+    margin-bottom: 0;
+}
+
+/* ---------- Content + sidebar layout ---------- */
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 36px;
+    padding-top: 36px;
+    padding-bottom: 40px;
+}
+
+.block {
+    margin-bottom: 36px;
+}
+
+.block__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.link-list {
+    margin-top: 14px;
+    border-top: 1px solid var(--line);
+}
+
+.link-list li {
+    padding: 10px 0 10px 16px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    font-size: 15px;
+}
+
+.link-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 18px;
+    width: 6px;
+    height: 6px;
+    background: var(--red);
+}
+
+/* ---------- Sidebar ---------- */
+.widget {
+    margin-bottom: 32px;
+}
+
+.popular {
+    counter-reset: item;
+}
+
+.popular li {
+    counter-increment: item;
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 8px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+}
+
+.popular li::before {
+    content: counter(item);
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--red);
+    line-height: 1;
+}
+
+.topics {
+    background: var(--bg-soft);
+    padding: 6px 16px;
+}
+
+.topics li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+}
+
+.topics li:last-child {
+    border-bottom: none;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    background: var(--red-dark);
+    color: #f1dede;
+    font-size: 14px;
+}
+
+.footer__grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 32px;
+    padding-top: 36px;
+    padding-bottom: 28px;
+}
+
+.footer__logo {
+    display: inline-block;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.site-footer h4 {
+    color: #fff;
+    text-transform: uppercase;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.site-footer li {
+    padding: 4px 0;
+}
+
+.site-footer a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.footer__bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 14px 0;
+    font-size: 13px;
+}
+
+/* ---------- Tablet (under 992px) ---------- */
+@media (max-width: 992px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .featured__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* ---------- Mobile (screens under 768px) ---------- */
 @media (max-width: 768px) {
     .brand__logo {
@@ -139,5 +427,17 @@ ul {
     .main-nav__link {
         padding: 14px 4px;
         border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .block__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .featured__main h3 {
+        font-size: 22px;
+    }
+
+    .footer__grid {
+        grid-template-columns: 1fr;
     }
 }

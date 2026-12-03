@@ -207,7 +207,7 @@ ul, ol {
 
 .card h3,
 .featured__main h3 {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: "Segoe UI", Arial, sans-serif;
     font-size: 17px;
     line-height: 1.35;
 }
@@ -440,4 +440,130 @@ ul, ol {
     .footer__grid {
         grid-template-columns: 1fr;
     }
+}
+
+/* ---------- Hero (entry picture, like the Trang chủ) ---------- */
+.hero {
+    position: relative;
+    height: 480px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+}
+
+.hero__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(122, 20, 20, 0.35), rgba(0, 0, 0, 0.55));
+}
+
+.hero__content {
+    position: relative;
+    padding: 0 16px;
+    max-width: 800px;
+}
+
+.hero__title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 48px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
+
+.hero__sub {
+    font-size: 18px;
+    margin-bottom: 26px;
+}
+
+.hero__btn {
+    display: inline-block;
+    padding: 12px 34px;
+    background: var(--red);
+    border: 2px solid #fff;
+    color: #fff;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background 0.2s;
+}
+
+.hero__btn:hover {
+    background: var(--red-dark);
+}
+
+/* ---------- Numbered section label + article ---------- */
+.section-index {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: var(--red);
+    margin-bottom: 8px;
+}
+
+.article__title {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--red);
+    font-size: 30px;
+    border-bottom: 2px solid var(--red);
+    padding-bottom: 10px;
+    margin-bottom: 22px;
+}
+
+.article {
+    scroll-margin-top: 70px;
+}
+
+/* ---------- Quote band ---------- */
+.quote-band {
+    background: var(--bg-soft);
+    border-top: 3px solid var(--red);
+    padding: 50px 0;
+    text-align: center;
+}
+
+.quote-band blockquote {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 28px;
+    font-style: italic;
+    color: var(--red);
+    max-width: 800px;
+    margin: 0 auto 12px;
+}
+
+.quote-band__by {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.site-footer .footer__bottom {
+    border-top: none;
+    text-align: center;
+    padding: 24px 16px;
+}
+
+.site-footer .footer__logo {
+    margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+    .hero { height: 340px; }
+    .hero__title { font-size: 28px; }
+    .hero__sub { font-size: 16px; }
+    .quote-band blockquote { font-size: 22px; }
 }

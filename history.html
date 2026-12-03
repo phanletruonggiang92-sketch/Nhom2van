@@ -8,22 +8,22 @@
 
     <!-- Styles for this page's article content only (main.css is untouched) -->
     <style>
-        .article { max-width: 860px; margin: 0 auto; padding: 24px 0 48px; line-height: 1.7; }
-        .article h1 { font-size: 1.8rem; margin-bottom: 1rem; }
-        .article h2 { font-size: 1.35rem; margin: 2rem 0 0.8rem; padding-bottom: 0.3rem; border-bottom: 2px solid #ddd; }
-        .article ul, .article ol { padding-left: 1.4rem; }
-        .article li { margin-bottom: 0.6rem; }
-        .article ul ul { margin-top: 0.6rem; list-style: circle; }
-        .article figure { margin: 1.5rem 0; }
-        .article img { max-width: 100%; height: auto; display: block; border-radius: 4px; }
-        .article figcaption { font-size: 0.9rem; color: #666; margin-top: 0.4rem; text-align: center; }
+        /* Styles for this page's article content only (main.css is untouched) */
+        .article__body h2 { font-size: 1.35rem; margin: 2rem 0 0.8rem; padding-bottom: 0.3rem; border-bottom: 2px solid #ddd; color: var(--red); }
+        .article__body ul, .article__body ol { padding-left: 1.4rem; }
+        .article__body ul { list-style: disc; }
+        .article__body ol { list-style: decimal; }
+        .article__body li { margin-bottom: 0.6rem; font-size: 17px; }
+        .article__body ul ul { margin-top: 0.6rem; list-style: circle; }
+        .article__body figure { margin: 1.5rem 0; }
+        .article__body img { max-width: 100%; height: auto; display: block; border-radius: 4px; }
+        .article__body figcaption { font-size: 0.9rem; color: #666; margin-top: 0.4rem; text-align: center; }
         .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 4px; overflow: hidden; }
         .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
         .table-wrap { overflow-x: auto; margin: 1rem 0; }
-        .article table { border-collapse: collapse; width: 100%; min-width: 560px; }
-        .article th, .article td { border: 1px solid #ccc; padding: 8px 10px; text-align: center; }
-        .article th { background: #f2f2f2; }
-        .main-nav__link.active { font-weight: bold; }
+        .article__body table { border-collapse: collapse; width: 100%; min-width: 560px; }
+        .article__body th, .article__body td { border: 1px solid #ccc; padding: 8px 10px; text-align: center; }
+        .article__body th { background: #f2f2f2; }
     </style>
 </head>
 <body>
@@ -58,11 +58,23 @@
 
     </header>
 
+    <!-- Hero: entry picture, same layout as the Trang chủ -->
+    <section class="hero">
+        <img class="hero__img" src="history_entrance.webp" alt="Cổng Đoan Môn – Hoàng thành Thăng Long về đêm">
+        <div class="hero__overlay"></div>
+        <div class="hero__content">
+            <h1 class="hero__title">Lịch sử Hà Nội</h1>
+            <p class="hero__sub">Hãy tìm hiểu và khám phá Hà Nội qua trang web này!</p>
+            <a href="#bai-viet" class="hero__btn">Khám phá</a>
+        </div>
+    </section>
+
     <main class="main-content">
         <div class="container">
-            <article class="article">
-
-                <h1>Lịch sử hình thành và phát triển Thủ đô Hà Nội</h1>
+            <span class="section-index">[ 02 ]</span>
+            <article class="article" id="bai-viet">
+                <h2 class="article__title">Lịch sử hình thành và phát triển Thủ đô Hà Nội</h2>
+                <div class="article__body">
 
                 <!-- Intro video (YouTube) -->
                 <figure class="intro-video">
@@ -236,9 +248,24 @@
                     <figcaption>Hà Nội hiện đại</figcaption>
                 </figure>
 
+                </div>
             </article>
         </div>
     </main>
+
+    <!-- Quote band, like the Trang chủ -->
+    <section class="quote-band">
+        <div class="container">
+            <blockquote>“Hiền tài là nguyên khí của quốc gia.”</blockquote>
+            <p class="quote-band__by">— Cầu Hiền Chiếu</p>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container footer__bottom">
+            <a href="index.html" class="footer__logo">Văn hoá Hà Nội</a>
+        </div>
+    </footer>
 
     <script src="history.js"></script>
 </body>
